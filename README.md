@@ -35,9 +35,13 @@ the detail that separates a real benchmark from a leaky one.
 
 ## Data
 
-PPG-BP Database (Liang et al., 2018), figshare record 5459299. 219 subjects,
-657 segments, each with a reference SBP/DBP and demographics. Downloaded with an
-MD5 check. The raw data is **not** redistributed here; run the download script.
+PPG-BP Database (Liang et al., 2018), figshare record 5459299, CC BY 4.0. 219
+subjects, 657 segments, each with a reference SBP/DBP and demographics. Downloaded
+with an MD5 check. The raw waveforms are **not** redistributed here; run the
+download script. The derived pulse-shape features (one row per segment, no raw
+signal) are on the Hub at
+[0yuv/ppg-bp-features](https://huggingface.co/datasets/0yuv/ppg-bp-features), so the
+benchmark reproduces without the raw download.
 
 ## Reproduce
 
