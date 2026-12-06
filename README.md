@@ -1,11 +1,16 @@
 # bp-cuffless-bench
 
-A reproducible, **subject-wise** benchmark of cuffless blood-pressure estimation
-from photoplethysmography (PPG) on the public PPG-BP dataset, reported against
-the AAMI and BHS standards, including the calibration gap that dominates the
-error.
+A **subject-wise** benchmark of cuffless blood pressure from a finger pulse on the
+public PPG-BP dataset, reported against the AAMI and BHS standards, which isolates the
+one factor most papers hide.
 
-This is a research benchmark. It is not a medical device.
+Most cuffless-BP results cheat by splitting data so the model sees the same person in
+training and testing. Split by subject instead and the raw error is **18 mmHg**, far
+from usable. **One calibration reading per person** brings it to **5.5 mmHg**, which
+passes AAMI. The benchmark makes that gap explicit, so any method can be scored against
+it directly. Research benchmark, not a medical device.
+
+Raw SBP error 17.9 mmHg fails AAMI; one calibration point brings it to 5.5, which passes, isolating the one factor most papers hide.
 
 ## The finding
 
@@ -53,33 +58,26 @@ src/bpcuff/cnn.py    small 1D-CNN on the raw segment
 tests/test_data.py   data invariants and split check
 ```
 
-## Prior art and what is not new
+## Related work
 
-Cuffless BP from PPG is a large literature; single-point calibration is standard.
-The contribution here is a clean, subject-wise, standards-reported benchmark with
-the calibration gap made explicit, not a new model.
+Cuffless BP from PPG is a large literature (El-Hajj and Kyriacou 2021), and
+single-point calibration is standard. The contribution is a clean, subject-wise,
+standards-reported benchmark that makes the calibration gap explicit.
 
-## Why this matters, in plain terms
+## The calibration gap is the result
 
-Many papers claim to estimate blood pressure from a finger pulse sensor. Most of
-them are quietly cheating, because they split their data in a way that lets the
-model see the same person during training and testing. A model that has already
-seen your heart will predict your pressure well, and fail on a stranger.
+Many papers estimate blood pressure from a finger pulse. Most quietly cheat, splitting
+data so the model sees the same person in training and testing. A model that has seen
+your heart predicts your pressure well and fails on a stranger.
 
-This project does the split honestly. It trains on some people and tests on people
-it has never seen. The result is unglamorous and useful: the raw estimate is off by
-about 18 mmHg, which is not good enough for anything. With a single calibration
-reading per person, the error drops to about 5.5 mmHg, which passes the standard
-threshold.
+This splits by subject: train on some people, test on people never seen. The raw
+estimate is off by about **18 mmHg**, not good enough for anything. With **one
+calibration reading per person** the error drops to about **5.5 mmHg**, which passes
+the AAMI threshold. So calibration, not the model, does most of the work, and a paper
+showing only the calibrated number is hiding the hard part. This one reports both, which
+is what makes the benchmark usable for comparing real methods.
 
-The takeaway is that calibration, not the model, does most of the work. Any paper
-showing only the calibrated number is hiding the hard part. This one shows both.
+## Scope
 
-What it does not do: it uses one dataset of seated volunteers, so it says nothing
-about walking around or exercising, and it is not a medical device.
-
-## Limits
-
-- One dataset, 219 seated subjects. Not ambulatory.
-- Calibration removes a per-subject constant; it does not correct slope or drift.
-- Research use only. Not for clinical or diagnostic use.
+One dataset, 219 seated subjects, not ambulatory. Calibration removes a per-subject
+constant; it does not correct slope or drift. Research use only, not a medical device.
